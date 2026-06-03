@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Inventaris TEFA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/app.css">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-box">
+
+        <div class="login-logo">
+            <div class="logo-mark">
+                <i class="fas fa-flask"></i>  
+            </div>
+            <div class="login-logo-title">Inventaris TEFA</div>
+            <div class="login-logo-sub">Sistem Manajemen Peminjaman Peralatan</div>
+        </div>
+
+        
+        
+        <form action="http://127.0.0.1:8000/login" method="POST" class="login-form">
+            <input type="hidden" name="_token" value="jIzSDHyV9QQX6cM5FtIsyV6tfVdpLxtrRmHOzbcL" autocomplete="off">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email"
+                       value=""
+                       placeholder="email@sekolah.ac.id"
+                       required autofocus>
+                            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="••••••••"
+                       required>
+                            </div>
+
+            <button type="submit" class="btn btn-gold login-btn">
+                <i class="fas fa-sign-in-alt"></i> Masuk
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

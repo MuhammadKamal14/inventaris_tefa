@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Peminjaman</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/app.css">
+</head>
+<body>
+<div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-mark"><i class="fas fa-boxes"></i></div>
+            <div>
+                <span class="logo-title">Inventaris</span>
+                <span class="logo-sub">TEFA</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Menu</div>
+
+            <a href="http://127.0.0.1:8000/dashboard"
+               class="nav-item ">
+                <span class="nav-icon"><i class="fas fa-chart-pie"></i></span> Dashboard
+            </a>
+
+            <a href="http://127.0.0.1:8000/peminjam"
+               class="nav-item ">
+                <span class="nav-icon"><i class="fas fa-users"></i></span> Peminjam
+            </a>
+
+            <a href="http://127.0.0.1:8000/barang"
+               class="nav-item ">
+                <span class="nav-icon"><i class="fas fa-box"></i></span> Barang
+            </a>
+
+            <a href="http://127.0.0.1:8000/peminjaman"
+               class="nav-item active">
+                <span class="nav-icon"><i class="fas fa-clipboard-list"></i></span> Peminjaman
+            </a>
+
+            <div class="nav-section-label" style="margin-top:20px;">Akun</div>
+            <form action="http://127.0.0.1:8000/logout" method="POST">
+                <input type="hidden" name="_token" value="ZOSTHdaS1eVGiXuOlTHoFPf9VgaqovdgltW4spxv" autocomplete="off">                <button type="submit" class="nav-item" style="color:rgba(255,255,255,.5)">
+                    <span class="nav-icon" style="color:#e07070;"><i class="fas fa-sign-out-alt"></i></span>
+                    Keluar
+                </button>
+            </form>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-chip">
+                <div class="user-avatar">A</div>
+                <div>
+                    <span class="user-name" style="display:block;font-size:13px;color:#fff;font-weight:500;">
+                        Ahmad Fauzan
+                    </span>
+                    <span style="display:block;font-size:11px;color:var(--gold);text-transform:capitalize;">
+                        peminjam
+                    </span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-toggle"
+                    style="display:none;background:none;border:none;font-size:18px;cursor:pointer;"
+                    onclick="document.getElementById('sidebar').classList.toggle('open')">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-breadcrumb">Tambah Peminjaman</div>
+            <span style="font-size:13px;color:var(--text-muted);">
+                03 June 2026
+            </span>
+        </header>
+
+        <div class="content-area">
+                        <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> Selamat datang, Ahmad Fauzan!
+            </div>
+                        
+            <div class="page-header">
+    <div>
+        <div class="page-header-title">Catat Peminjaman</div>
+    </div>
+    <a href="http://127.0.0.1:8000/peminjaman" class="btn btn-outline">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </a>
+</div>
+
+<div class="card" style="max-width:700px;">
+    <div class="card-header"><div class="card-title">Form Peminjaman</div></div>
+    <div class="card-body">
+        <form action="http://127.0.0.1:8000/peminjaman"
+              method="POST">
+            <input type="hidden" name="_token" value="ZOSTHdaS1eVGiXuOlTHoFPf9VgaqovdgltW4spxv" autocomplete="off">            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Peminjam <span style="color:red">*</span></label>
+                    <select name="peminjam_id" required>
+                        <option value="">-- Pilih Peminjam --</option>
+                                                <option value="1"
+                            >
+                            Ahmad Fauzan (XI PPLG 1)
+                        </option>
+                                            </select>
+                                    </div>
+
+                <div class="form-group">
+                    <label>Barang <span style="color:red">*</span></label>
+                    <select name="barang_id" id="barang_id" required onchange="tampilStok(this)">
+                        <option value="">-- Pilih Barang --</option>
+                                                <option value="3" data-stok="8"
+                            >
+                            Keyboard Mechanical (Stok: 8)
+                        </option>
+                                                <option value="1" data-stok="10"
+                            >
+                            Laptop Asus (Stok: 10)
+                        </option>
+                                                <option value="2" data-stok="15"
+                            >
+                            Mouse Logitech (Stok: 15)
+                        </option>
+                                            </select>
+                                        
+                    <small id="info-stok" style="color:var(--text-muted);"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Jumlah Pinjam <span style="color:red">*</span></label>
+                    <input type="number" name="jumlah_pinjam" id="jumlah_pinjam" min="1"
+                           value="1" required>
+                                    </div>
+
+                <div class="form-group">
+                    <label>Tanggal Pinjam <span style="color:red">*</span></label>
+                    <input type="date" name="tanggal_pinjam"
+                           value="2026-06-03"
+                           required>
+                                    </div>
+
+                <div class="form-group">
+                    <label>Tanggal Kembali</label>
+                    <input type="date" name="tanggal_kembali"
+                           value="">
+                                    </div>
+
+                
+                            </div>
+
+            <div style="margin-top:24px;display:flex;gap:10px;">
+                <button type="submit" class="btn btn-gold">
+                    <i class="fas fa-save"></i>
+                    Catat Peminjaman
+                </button>
+                <a href="http://127.0.0.1:8000/peminjaman" class="btn btn-outline">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+        </div>
+    </main>
+</div>
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(el => el.style.opacity = '0');
+}, 4000);
+</script>
+</body>
+</html>
