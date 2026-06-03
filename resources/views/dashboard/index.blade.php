@@ -11,6 +11,17 @@
             — <span style="color:var(--gold);font-weight:600;">{{ ucfirst(auth()->user()->role) }}</span>
         </div>
     </div>
+
+    @if(auth()->check() && auth()->user()->isAdmin())
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="{{ route('dashboard.export.excel') }}" class="btn btn-primary btn-sm">
+            <i class="fas fa-file-excel"></i> Export Excel
+        </a>
+        <a href="{{ route('dashboard.export.pdf') }}" class="btn btn-outline btn-sm">
+            <i class="fas fa-file-pdf"></i> Export PDF
+        </a>
+    </div>
+    @endif
 </div>
 
 @if($lowStockBarangs->isNotEmpty())

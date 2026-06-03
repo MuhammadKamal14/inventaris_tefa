@@ -2,14 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\BarangExport;
 use App\Models\Barang;
 use App\Models\Peminjam;
 use App\Models\Peminjaman;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DashboardController extends Controller
 {
-    public function index()
+    private function ensureAdmin(): void
+    {
+        $user = Auth::user();
+
+        if (! $user instanceof \App\Models\User || ! $user->isAdmin()) {
+            abort(403, 'Akses hanya untuk admin.');
+        }
+    }
+
+    public function index() // Dashboard dengan data ringkasan dan grafik, hanya menampilkan data terkait jika role peminjam
     {
         $user = Auth::user();
 
@@ -33,5 +45,26 @@ class DashboardController extends Controller
             'totalDipinjam', 'totalDikembalikan',
             'lowStockBarangs', 'recentPeminjaman'
         ));
+    }
+
+    public function exportExcel() // Hanya admin yang bisa ekspor data barang
+    {
+        $this->ensureAdmin();
+
+        return Excel::download(new BarangExport(), 'barang-inventaris.xlsx');
+    }
+
+    public function exportPdf()
+    {
+        $this->ensureAdmin();
+
+        $barangs = Barang::select('nama_barang', 'kategori_barang', 'stok', 'kondisi_barang')
+            ->latest()
+            ->get();
+
+        $pdf = Pdf::loadView('exports.barang-pdf', compact('barangs'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download('barang-inventaris.pdf');
     }
 }

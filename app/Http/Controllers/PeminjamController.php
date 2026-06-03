@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class PeminjamController extends Controller
 {
-    // Semua orang (admin & petugas) bisa lihat
+    // Semua role bisa melihat daftar peminjam, tetapi hanya admin/petugas yang bisa mengelola data.
     public function index()
     {
         $query = Peminjam::latest();
@@ -22,7 +22,7 @@ class PeminjamController extends Controller
         return view('peminjam.index', compact('peminjams'));
     }
 
-    public function show(Peminjam $peminjam)
+    public function show(Peminjam $peminjam) // Hanya boleh lihat detail peminjaman sendiri jika role peminjam
     {
         $user = Auth::user();
         if ($user instanceof \App\Models\User && $user->isPeminjam() && $user->peminjam_id !== $peminjam->id) {
@@ -33,20 +33,23 @@ class PeminjamController extends Controller
         return view('peminjam.show', compact('peminjam'));
     }
 
-    // Method di bawah ini dilindungi middleware 'admin.only' di routes
+    // CRUD hanya boleh diakses oleh admin dan petugas, bukan role peminjam.
 
-    public function create()
+    public function create() // Form buat peminjam baru, hanya boleh diakses oleh admin dan petugas
     {
-        if (Auth::user() instanceof \App\Models\User && Auth::user()->role === 'peminjam') {
+        $user = Auth::user();
+        if ($user instanceof \App\Models\User && $user->isPeminjam()) {
             abort(403);
         }
 
         return view('peminjam.form');
     }
 
+    // Logika penyimpanan data peminjam baru
     public function store(Request $request)
     {
-        if (Auth::user() instanceof \App\Models\User && Auth::user()->role === 'peminjam') {
+        $user = Auth::user();
+        if ($user instanceof \App\Models\User && $user->isPeminjam()) {
             abort(403);
         }
 
@@ -63,9 +66,11 @@ class PeminjamController extends Controller
             ->with('success', 'Data peminjam berhasil ditambahkan.');
     }
 
+    // Form edit data peminjam, hanya boleh diakses oleh admin dan petugas, serta hanya bisa edit data sendiri jika role peminjam
     public function edit(Peminjam $peminjam)
     {
-        if (Auth::user() instanceof \App\Models\User && Auth::user()->role === 'peminjam') {
+        $user = Auth::user();
+        if ($user instanceof \App\Models\User && $user->isPeminjam()) {
             abort(403);
         }
 
@@ -77,9 +82,11 @@ class PeminjamController extends Controller
         return view('peminjam.form', compact('peminjam'));
     }
 
+    // Logika update data peminjam, hanya boleh diakses oleh admin dan petugas, serta hanya bisa update data sendiri jika role peminjam
     public function update(Request $request, Peminjam $peminjam)
     {
-        if (Auth::user() instanceof \App\Models\User && Auth::user()->role === 'peminjam') {
+        $user = Auth::user();
+        if ($user instanceof \App\Models\User && $user->isPeminjam()) {
             abort(403);
         }
 
@@ -96,9 +103,11 @@ class PeminjamController extends Controller
             ->with('success', 'Data peminjam berhasil diperbarui.');
     }
 
+    // Logika hapus data peminjam, hanya boleh diakses oleh admin dan petugas, serta hanya bisa hapus data sendiri jika role peminjam
     public function destroy(Peminjam $peminjam)
     {
-        if (Auth::user() instanceof \App\Models\User && Auth::user()->role === 'peminjam') {
+        $user = Auth::user();
+        if ($user instanceof \App\Models\User && $user->isPeminjam()) {
             abort(403);
         }
 

@@ -24,3 +24,18 @@ it('shows low stock warning on dashboard for items with stock below 3', function
     $response->assertSee('Stok menipis');
     $response->assertSee('Laptop Uji');
 });
+
+it('shows export buttons only for admin on dashboard', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+    $peminjam = User::factory()->create(['role' => 'peminjam']);
+
+    $adminResponse = $this->actingAs($admin)->get('/dashboard');
+    $adminResponse->assertStatus(200);
+    $adminResponse->assertSee('Export Excel');
+    $adminResponse->assertSee('Export PDF');
+
+    $peminjamResponse = $this->actingAs($peminjam)->get('/dashboard');
+    $peminjamResponse->assertStatus(200);
+    $peminjamResponse->assertDontSee('Export Excel');
+    $peminjamResponse->assertDontSee('Export PDF');
+});

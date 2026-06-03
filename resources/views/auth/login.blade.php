@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    {{-- Bagian header: menentukan judul halaman, karakter, dan stylesheet yang dipakai. --}}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — Inventaris TEFA</title>
@@ -9,8 +10,11 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
+{{-- Halaman login utama: tempat semua elemen form ditampilkan. --}}
 <div class="login-page">
     <div class="login-box">
+
+        {{-- Bagian logo dan judul aplikasi. --}}
 
         <div class="login-logo">
             <div class="logo-mark">
@@ -20,21 +24,26 @@
             <div class="login-logo-sub">Sistem Manajemen Peminjaman Peralatan</div>
         </div>
 
+        {{-- Tampilkan pesan error jika login gagal. --}}
         @if($errors->any())
         <div class="alert alert-error" style="margin-bottom:16px;">
             <i class="fas fa-exclamation-circle"></i> {{ $errors->first() }}
         </div>
         @endif
 
+        {{-- Tampilkan pesan sukses setelah login berhasil. --}}
         @if(session('success'))
         <div class="alert alert-success" style="margin-bottom:16px;">
             <i class="fas fa-check-circle"></i> {{ session('success') }}
         </div>
         @endif
 
+        {{-- Form login: mengirim data email dan password ke route login. --}}
         <form action="{{ route('login') }}" method="POST" class="login-form">
+            {{-- @csrf adalah token keamanan Laravel agar form aman. --}}
             @csrf
 
+            {{-- Input email pengguna. --}}
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" name="email"
@@ -46,6 +55,7 @@
                 @enderror
             </div>
 
+            {{-- Input password pengguna. --}}
             <div class="form-group">
                 <label>Password</label>
                 <input type="password" name="password"
@@ -56,6 +66,7 @@
                 @enderror
             </div>
 
+            {{-- Tombol untuk mengirim form login. --}}
             <button type="submit" class="btn btn-gold login-btn">
                 <i class="fas fa-sign-in-alt"></i> Masuk
             </button>

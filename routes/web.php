@@ -7,16 +7,18 @@ use App\Http\Controllers\BarangController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\PeminjamController;
 
-// Auth
+// Auth = rute untuk masuk, login, dan keluar dari aplikasi.
 Route::get('/login',  [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout',[AuthController::class, 'logout'])->name('logout');
 
 Route::get('/', fn() => view('welcome'));
 
-// Protected — semua wajib login
+// Protected = halaman yang hanya bisa dibuka setelah pengguna berhasil login.
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/export/excel', [DashboardController::class, 'exportExcel'])->name('dashboard.export.excel');
+    Route::get('/dashboard/export/pdf', [DashboardController::class, 'exportPdf'])->name('dashboard.export.pdf');
 
     // Barang — semua role bisa CRUD
     Route::resource('barang', BarangController::class);

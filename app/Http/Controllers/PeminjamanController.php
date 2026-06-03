@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class PeminjamanController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request) // untuk menampilkan daftar peminjaman, dengan filter dan pencarian, serta pembatasan data untuk role peminjam
     {
         $query = Peminjaman::with(['peminjam', 'barang'])->latest();
 
@@ -35,7 +35,7 @@ class PeminjamanController extends Controller
         return view('peminjaman.index', compact('peminjamans'));
     }
 
-    public function create()
+    public function create() // Form buat peminjaman baru, dengan dropdown peminjam dan barang yang stoknya > 0, serta pembatasan data untuk role peminjam
     {
         $user = Auth::user();
         if ($user instanceof \App\Models\User && $user->isPeminjam()) {
@@ -52,7 +52,7 @@ class PeminjamanController extends Controller
         return view('peminjaman.form', compact('peminjams', 'barangs'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request) // Logika stok otomatis saat buat peminjaman baru
     {
         $request->validate([
             'peminjam_id'   => 'required|exists:peminjam,id',
@@ -72,7 +72,7 @@ class PeminjamanController extends Controller
         }
 
         // Kurangi stok otomatis
-        $barang->decrement('stok', $request->jumlah_pinjam);
+        $barang->decrement('stok', $request->jumlah_pinjam); // decrement() lebih aman dari update manual
         // decrement('stok', N) = stok - N, lebih aman dari update manual
 
         $user = Auth::user();
@@ -93,7 +93,7 @@ class PeminjamanController extends Controller
             ->with('success', 'Peminjaman berhasil dicatat. Stok berkurang ' . $request->jumlah_pinjam . '.');
     }
 
-    public function show(Peminjaman $peminjaman)
+    public function show(Peminjaman $peminjaman) // Hanya boleh lihat detail peminjaman sendiri jika role peminjam
     {
         $user = Auth::user();
         if ($user instanceof \App\Models\User && $user->isPeminjam() && $user->peminjam_id !== $peminjaman->peminjam_id) {
@@ -104,7 +104,7 @@ class PeminjamanController extends Controller
         return view('peminjaman.show', compact('peminjaman'));
     }
 
-    public function edit(Peminjaman $peminjaman)
+    public function edit(Peminjaman $peminjaman) // Hanya boleh edit peminjaman sendiri jika role peminjam
     {
         $user = Auth::user();
         if ($user instanceof \App\Models\User && $user->isPeminjam() && $user->peminjam_id !== $peminjaman->peminjam_id) {
@@ -116,7 +116,7 @@ class PeminjamanController extends Controller
         return view('peminjaman.form', compact('peminjaman', 'peminjams', 'barangs'));
     }
 
-    public function update(Request $request, Peminjaman $peminjaman)
+    public function update(Request $request, Peminjaman $peminjaman) // Logika stok otomatis saat update peminjaman
     {
         $request->validate([
             'peminjam_id'      => 'required|exists:peminjam,id',

@@ -29,6 +29,16 @@ class User extends Authenticatable
         return $this->role === 'peminjam';
     }
 
+    public function isPetugas(): bool
+    {
+        return $this->role === 'petugas';
+    }
+
+    public function canManagePeminjam(): bool
+    {
+        return ! $this->isPeminjam();
+    }
+
     public function peminjam()
     {
         return $this->belongsTo(Peminjam::class);

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class BarangController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request) // untuk menampilkan daftar barang, dengan filter dan pencarian
     {
         $query = Barang::latest();
 
@@ -29,12 +29,12 @@ class BarangController extends Controller
         return view('barang.index', compact('barangs'));
     }
 
-    public function create()
+    public function create() // Form buat barang baru, hanya boleh diakses oleh admin dan petugas
     {
         return view('barang.form');
     }
 
-    public function store(Request $request)
+    public function store(Request $request) // Logika penyimpanan data barang baru, termasuk upload gambar, hanya boleh diakses oleh admin dan petugas
     {
         $data = $request->validate([
             'nama_barang'     => 'required|string|max:150',
@@ -56,17 +56,17 @@ class BarangController extends Controller
             ->with('success', 'Barang berhasil ditambahkan.');
     }
 
-    public function show(Barang $barang)
+    public function show(Barang $barang) // untuk menampilkan detail barang, termasuk gambar, hanya boleh diakses oleh admin dan petugas, serta role peminjam hanya bisa lihat barang yang pernah dipinjam saja
     {
         return view('barang.show', compact('barang'));
     }
 
-    public function edit(Barang $barang)
+    public function edit(Barang $barang) // Form edit barang, hanya boleh diakses oleh admin dan petugas
     {
         return view('barang.form', compact('barang'));
     }
 
-    public function update(Request $request, Barang $barang)
+    public function update(Request $request, Barang $barang) // Logika update data barang, termasuk upload gambar baru dan hapus gambar lama, hanya boleh diakses oleh admin dan petugas
     {
         $data = $request->validate([
             'nama_barang'     => 'required|string|max:150',
@@ -93,6 +93,7 @@ class BarangController extends Controller
             ->with('success', 'Data barang berhasil diperbarui.');
     }
 
+    // Logika hapus data barang, hanya boleh diakses oleh admin dan petugas
     public function destroy(Barang $barang)
     {
         $barang->delete();

@@ -9,11 +9,6 @@
         <div class="page-header-title">Detail Peminjam</div>
     </div>
     <div style="display:flex;gap:10px;">
-        @if(auth()->user()->isAdmin())
-        <a href="{{ route('peminjam.edit', $peminjam) }}" class="btn btn-gold">
-            <i class="fas fa-pencil"></i> Edit
-        </a>
-        @endif
         <a href="{{ route('peminjam.index') }}" class="btn btn-outline">
             <i class="fas fa-arrow-left"></i> Kembali
         </a>

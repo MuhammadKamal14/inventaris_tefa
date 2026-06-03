@@ -8,12 +8,6 @@
         <div class="page-header-title">Data Peminjam</div>
         <div class="page-header-sub">Daftar siswa peminjam peralatan lab</div>
     </div>
-
-    @if(!(auth()->check() && auth()->user()->role === 'peminjam'))
-    <a href="{{ route('peminjam.create') }}" class="btn btn-gold">
-        <i class="fas fa-plus"></i> Tambah Peminjam
-    </a>
-    @endif
 </div>
 
 <div class="card">
@@ -39,22 +33,9 @@
                     <td>{{ $p->no_hp ?? '-' }}</td>
                     <td>
                         <div style="display:flex;gap:6px;">
-                            <a href="{{ route('peminjam.show', $p) }}" class="btn btn-outline btn-sm">
+                            <a href="{{ route('peminjam.show', $p) }}" class="btn btn-outline btn-sm" title="Detail">
                                 <i class="fas fa-eye"></i>
                             </a>
-
-                            @if(!(auth()->check() && auth()->user()->role === 'peminjam'))
-                            <a href="{{ route('peminjam.edit', $p) }}" class="btn btn-primary btn-sm">
-                                <i class="fas fa-pencil"></i>
-                            </a>
-                            <form action="{{ route('peminjam.destroy', $p) }}" method="POST"
-                                  onsubmit="return confirm('Hapus peminjam ini?')">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
-                            @endif
                         </div>
                     </td>
                 </tr>
